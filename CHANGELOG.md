@@ -1,16 +1,14 @@
 # Changelog
 
-## [2.0.0] (UNRELEASED)
+## [Unreleased]
+
+### Changed
 
 - Accessibility: views without a Pattern honor reduced motion in CSS; the scroll effects (fade, scale, rotate, 3D, blur, hover lift) show the content without moving it, and the background has no transition.
 - The optional style sheet's `.parallax-background` and `.parallax-content` rules are now scoped to VVJP views, so they no longer reach other modules that use those class names.
 - Accessibility: in Windows high contrast (forced colors) the Pattern icons stay visible; they are masks painted with the text color, which the system used to replace.
-
-**Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
-foundation, ships `<vvjp-parallax>` custom element extending `VvjElementBase`,
-RAF-throttled scroll handler, AbortController-tracked listeners, while
-preserving every option key, library name, CSS class, plugin ID, theme hook, JS
-behavior key, and the mobile-bypass fallback from 1.x.
+- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, comments and Pattern descriptions use American spelling, and the README has its project and issue queue links.
+- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
 
 ### Fixed
 
@@ -25,6 +23,26 @@ behavior key, and the mobile-bypass fallback from 1.x.
 - Accessibility: Horizon and Showroom put a soft dark scrim under the words that sit on a photo, so the text keeps its contrast on a light photo.
 - Accessibility: a Pattern view with a label renders it as a visually hidden h2 that names the region, so the row titles (h3) no longer skip a level; the Skyline numeral has empty alternative text and is not announced.
 - The scroll update reads every row's geometry in one pass between the write passes, so a page with many rows does one layout per frame instead of one per row (JS-RULES.md rule 3).
+
+### Added
+
+- Patterns: 5 ready-made designs (Horizon, Skyline, Showroom, Shoreline, Field book) chosen in the format settings. They need the `vvj_patterns` sub-module of `drupal/vvj_core`.
+- Patterns: the bridge reads the shared `--vvj-theme-*` roles instead of spelling theme names.
+- Pattern theme bridges `pattern-bridge-solo` and `pattern-bridge-apex`: under Solo or APEX the Patterns take the region colors; every Pattern color is now a token declared once in `vvjp-pattern-base.css`, with the same black-and-white look elsewhere.
+- `prefers-reduced-motion` awareness: scroll-tied transform is forced to 0 for
+  reduced-motion users (overlay/effects unchanged).
+
+## [2.0.0 to 2.0.1] (last release 2026-10-05)
+
+
+**Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
+foundation, ships `<vvjp-parallax>` custom element extending `VvjElementBase`,
+RAF-throttled scroll handler, AbortController-tracked listeners, while
+preserving every option key, library name, CSS class, plugin ID, theme hook, JS
+behavior key, and the mobile-bypass fallback from 1.x.
+
+### Fixed
+
 - Update 10003 converts v1 views to the v2 option shape (value types).
 - Restored v1's image-specific setup warning in the Views options form (shown
   only when the first field is not a "URL to image" formatter). The shared base
@@ -33,21 +51,15 @@ behavior key, and the mobile-bypass fallback from 1.x.
 
 ### Added
 
-- Patterns: 5 ready-made designs (Horizon, Skyline, Showroom, Shoreline, Field book) chosen in the format settings. They need the `vvj_patterns` sub-module of `drupal/vvj_core`.
-- Patterns: the bridge reads the shared `--vvj-theme-*` roles instead of spelling theme names.
-- Pattern theme bridges `pattern-bridge-solo` and `pattern-bridge-apex`: under Solo or APEX the Patterns take the region colors; every Pattern color is now a token declared once in `vvjp-pattern-base.css`, with the same black-and-white look elsewhere.
 - `drupal/vvj_core` dependency (auto-installed).
 - `vvjp.install` with `vvjp_update_10001()` to auto-enable vvj_core during
   `drush updb`.
 - `<vvjp-parallax>` custom element. Lazy IntersectionObserver hydration;
   AbortController-tracked scroll + resize listeners; RAF throttle on scroll
   updates.
-- `prefers-reduced-motion` awareness: scroll-tied transform is forced to 0 for
-  reduced-motion users (overlay/effects unchanged).
 
 ### Changed
 
-- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, comments and Pattern descriptions use American spelling, and the README has its project and issue queue links.
 - Plugin extends `VvjStylePluginBase`. Implements four small subclass hooks;
   standard sections come from the base.
 - `supportsDeeplinking()` returns FALSE.
@@ -56,7 +68,6 @@ behavior key, and the mobile-bypass fallback from 1.x.
 - `available_breakpoints` default normalized from v1's array `['none']` to a
   string `'all'` (the actual rendered behavior is unchanged. V1 fell back to
   "active on all screens" anyway).
-- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
 
 ### Drupal core / PHP
 
