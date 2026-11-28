@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-11-27
+
+First release from the new `2.1.x` branch. Covers everything since 2.0.1, the last published release.
+
 ### Changed
 
 - Accessibility: views without a Pattern honor reduced motion in CSS; the scroll effects (fade, scale, rotate, 3D, blur, hover lift) show the content without moving it, and the background has no transition.
