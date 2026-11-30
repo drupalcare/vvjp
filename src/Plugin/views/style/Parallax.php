@@ -475,7 +475,7 @@ class Parallax extends VvjStylePluginBase {
       return $errors;
     }
 
-    $fields = $this->view->display_handler->getOption('fields');
+    $fields = $this->displayHandler->getOption('fields');
     if (!is_array($fields) || empty($fields)) {
       $errors[] = (string) $this->t('Views Parallax requires at least one field.');
       return $errors;
@@ -522,7 +522,7 @@ class Parallax extends VvjStylePluginBase {
    *   TRUE when the first field's formatter is the required image_url type.
    */
   private function isFirstFieldUrlToImage(): bool {
-    $fields = $this->view->display_handler->getOption('fields');
+    $fields = $this->displayHandler->getOption('fields');
     if (!is_array($fields) || $fields === []) {
       return FALSE;
     }
