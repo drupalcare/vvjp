@@ -98,7 +98,7 @@
         : window.innerWidth || document.documentElement.clientWidth;
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
-      const reducedMotion = this.reducedMotion;
+      const { reducedMotion } = this;
       let below = false;
       let active = -1;
 
