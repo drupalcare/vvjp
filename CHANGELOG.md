@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-31
+
+### Fixed
+
+- Views: a display with its own fields no longer reports "requires the first field to be an image with the URL to image formatter" when its first field is one. The check read the default display instead of the display it belongs to.
+
 ## [2.1.0] — 2026-11-27
 
 First release from the new `2.1.x` branch. Covers everything since 2.0.1, the last published release.
