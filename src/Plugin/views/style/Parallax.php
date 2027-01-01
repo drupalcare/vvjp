@@ -8,6 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\views\Attribute\ViewsStyle;
+use Drupal\views\Views;
 use Drupal\vvj_core\Plugin\views\style\VvjStylePluginBase;
 use Drupal\vvjp\VvjpConstants;
 
@@ -502,15 +503,23 @@ class Parallax extends VvjStylePluginBase {
       return;
     }
 
-    $form['warning_message'] = [
-      '#type' => 'markup',
-      '#markup' => '<div class="messages messages--error">' . $this->t(
+    // The example is optional config, so a site may not have it.
+    $message = Views::getView($example_id) !== NULL
+      ? $this->t(
         'Note: The first field must be an image, and you should choose the "URL to image" option under Formatter in the field configuration. To see an example, check the @example view by clicking <a href="@url">here</a> to edit it.',
         [
           '@example' => $example_id,
           '@url' => Url::fromRoute('entity.view.edit_form', ['view' => $example_id])->toString(),
         ],
-      ) . '</div>',
+      )
+      : $this->t(
+        'Note: The first field must be an image, and you should choose the "URL to image" option under Formatter in the field configuration. To learn more, visit the <a href=":url">vvjp project page</a>.',
+        [':url' => Url::fromUri('https://www.drupal.org/project/vvjp')->toString()],
+      );
+
+    $form['warning_message'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="messages messages--error">' . $message . '</div>',
       '#weight' => -50,
     ];
   }

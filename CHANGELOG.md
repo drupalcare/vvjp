@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Row class** works: the class is printed on each section. Tokens in it, and keeping it when the format settings are saved, need a VVJ Core release newer than 2.1.0. A site with its own copy of `views-view-vvjp.html.twig` must add the row attributes to that copy, as in the module's template.
+- The format settings link to the example view only when the site has it, otherwise to the project page.
+
 ## [2.1.1] — 2026-12-31
 
 ### Fixed

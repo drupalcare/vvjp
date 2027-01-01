@@ -57,7 +57,7 @@
       {% set effect_class = options.scroll_effect ~ '-effect' %}
 
       {# Render each parallax row with background and content #}
-      <div id="{{ vvjp_id ~ '-' ~ key }}" class="parallax-row {{ effect_class }}" data-breakpoint="{{ breakpoints }}" data-parallax-speed="{{ options.parallax_speed }}" data-parallax-effect="{{ options.scroll_effect }}" style="--section-height: {{ section_height }};">
+      <div id="{{ vvjp_id ~ '-' ~ key }}"{{ row.attributes.addClass('parallax-row', effect_class) }} data-breakpoint="{{ breakpoints }}" data-parallax-speed="{{ options.parallax_speed }}" data-parallax-effect="{{ options.scroll_effect }}" style="--section-height: {{ section_height }};">
 
         <div class="parallax-background" style="background-image: url('{{ image_field }}'); --background-position: {{ background_position }}; --animation-speed: {{ animation_speed }}; --animation-easing: {{ animation_easing }};">
         </div>

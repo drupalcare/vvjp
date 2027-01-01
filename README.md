@@ -60,7 +60,7 @@ Behavior runs in a `<vvjp-parallax>` custom element extending `VvjElementBase`.
 - PHP 8.3 or later
 - Drupal core modules Views (`drupal:views`) and Filter (`drupal:filter`)
 - [VVJ Core](https://www.drupal.org/project/vvj_core) (`drupal/vvj_core`
-  `^2.0.1`), which composer installs for you
+  `^2.1`), which composer installs for you
 
 Optional: the `vvj_patterns` sub-module of `drupal/vvj_core` adds the Pattern
 select to the format settings (see [Patterns](#patterns)), and
@@ -69,11 +69,21 @@ select to the format settings (see [Patterns](#patterns)), and
 
 ## Installation
 
+The `drush` commands here need Drush 13. Without it, enable modules on the
+Extend page, run updates at `/update.php` and clear caches at Configuration >
+Development > Performance.
+
 ```bash
 composer require drupal/vvjp:^2.0
 drush en vvjp
 ```
 
+
+### Upgrading from 2.1
+
+Update [VVJ Core](https://www.drupal.org/project/vvj_core) together with this
+module and clear the cache. What changes for a site, including **Row class** and
+your own template copies, is in the VVJ Core README, "Upgrading from VVJ 2.1.0".
 
 ### Upgrading from 1.x
 
